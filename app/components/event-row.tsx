@@ -24,7 +24,7 @@ export default function EventRow({ event, initialNow }: { event: EventRowOffer; 
       </div>
       <div className="event-copy"><span className="event-kicker">{held ? "DCLN GATHERING · COMPLETED" : "DCLN GATHERING"}</span><h3>{event.title}</h3><p>{event.summary || event.venue || "Details and registration information."}</p></div>
       <div className="event-action">
-        {held ? <><span className="event-price">EVENT HELD</span><a href="/impact#conference-archive">Explore the impact archive <span aria-hidden="true">↗</span></a></> : <><span className="event-price">{event.feeNaira > 0 ? `${event.currency || "NGN"} ${event.feeNaira.toLocaleString("en-NG")}` : "FREE REGISTRATION"}</span><a href={`/register?type=event&target=${encodeURIComponent(event.slug)}`}>View &amp; register <span aria-hidden="true">↗</span></a></>}
+        {held ? <><span className="event-price">EVENT HELD</span><a href="/impact#conference-archive">Explore the impact archive</a></> : <><span className="event-price">{event.feeNaira > 0 ? `${event.currency || "NGN"} ${event.feeNaira.toLocaleString("en-NG")}` : "FREE REGISTRATION"}</span><a href={`/register?type=event&target=${encodeURIComponent(event.slug)}`}>View &amp; register</a></>}
       </div>
     </article>
   );

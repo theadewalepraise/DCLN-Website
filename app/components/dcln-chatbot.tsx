@@ -116,12 +116,12 @@ export default function DclnChatbot() {
         <div className="chat-messages" ref={messagesRef} aria-live="polite" aria-relevant="additions text" aria-busy={busy}>
           {messages.map(message => <article className={`chat-message chat-message--${message.role}`} key={message.id}>
             <p>{message.text}</p>
-            {!!message.links?.length && <div className="chat-links">{message.links.map(link => <a href={link.href} key={`${message.id}-${link.href}`} target={link.href.startsWith("https://") ? "_blank" : undefined} rel={link.href.startsWith("https://") ? "noreferrer" : undefined}>{link.label}<span aria-hidden="true">↗</span></a>)}</div>}
+            {!!message.links?.length && <div className="chat-links">{message.links.map(link => <a href={link.href} key={`${message.id}-${link.href}`} target={link.href.startsWith("https://") ? "_blank" : undefined} rel={link.href.startsWith("https://") ? "noreferrer" : undefined}>{link.label}</a>)}</div>}
           </article>)}
           {busy && <article className="chat-message chat-typing" aria-label="Checking DCLN information"><span></span><span></span><span></span></article>}
         </div>
         <div className="chat-suggestions" aria-label="Suggested follow-up questions">{suggestions.map(question => <button key={question} type="button" onClick={() => void ask(question)}>{question}</button>)}</div>
-        <form className="chat-input-row" onSubmit={submit}><label className="visually-hidden" htmlFor="dcln-chat-input">Ask DCLN a question</label><input id="dcln-chat-input" ref={inputRef} value={input} onChange={event => setInput(event.target.value)} placeholder="Ask a question…" autoComplete="off" maxLength={800} /><button type="submit" aria-label="Send message" disabled={busy || !input.trim()}>Send <span aria-hidden="true">↑</span></button></form>
+        <form className="chat-input-row" onSubmit={submit}><label className="visually-hidden" htmlFor="dcln-chat-input">Ask DCLN a question</label><input id="dcln-chat-input" ref={inputRef} value={input} onChange={event => setInput(event.target.value)} placeholder="Ask a question…" autoComplete="off" maxLength={800} /><button type="submit" aria-label="Send message" disabled={busy || !input.trim()}>Send</button></form>
         <p className="chat-footnote">Uses DCLN’s published information. Chats stay on your device.</p>
       </section>}
       <button className={`chat-launcher${isOpen ? " is-open" : ""}`} type="button" onClick={() => setIsOpen(open => !open)} aria-expanded={isOpen} aria-controls="dcln-chat-panel" aria-label={isOpen ? "Close DCLN chat" : "Open DCLN chat"}>

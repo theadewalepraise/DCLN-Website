@@ -92,7 +92,7 @@ export default function RegistrationForm({ initialType, initialTarget }: { initi
         {selected && <div className="offer-summary full"><strong>{selected.title}</strong><span>{selected.startDate ? new Date(selected.startDate).toLocaleDateString("en-NG", { dateStyle: "long", timeZone: "Africa/Lagos" }) : "Date to be confirmed"}{selected.venue ? ` · ${selected.venue}` : ""}</span><b>{selected.feeNaira > 0 ? `${selected.currency || "NGN"} ${selected.feeNaira.toLocaleString("en-NG")}` : "Free registration"}</b></div>}
         <div className="form-field full"><label htmlFor="note">Anything you would like us to know? <span className="optional">(optional)</span></label><textarea id="note" name="note" maxLength={800} /></div>
         <label className="consent-row full"><input type="checkbox" name="consent" required /><span>I agree that DCLN may use these details to respond to this request and send relevant registration information. I have read the <a href="/privacy">draft privacy notice</a>.</span></label>
-        <div className="form-field full"><p className="form-state" role="status" aria-live="polite">{message}</p><button className="button button-gold form-submit" type="submit" disabled={busy}>{busy ? "Sending…" : selected?.feeNaira ? "Continue to secure payment" : "Submit registration"}<span aria-hidden="true">↗</span></button></div>
+        <div className="form-field full"><p className="form-state" role="status" aria-live="polite">{message}</p><button className="button button-gold form-submit" type="submit" disabled={busy}>{busy ? "Sending…" : selected?.feeNaira ? "Continue to secure payment" : "Submit registration"}</button></div>
       </div>
     </form>
   );
